@@ -211,12 +211,12 @@ function Tile({ x, z, cell }: { x: number; z: number; cell: Cell }) {
   return isWall ? (
     <mesh position={[x, 0.75, z]} castShadow receiveShadow>
       <boxGeometry args={[1, 1.5, 1]} />
-      <meshStandardMaterial color={color} />
+      <meshStandardMaterial color={color as any} />
     </mesh>
   ) : (
     <mesh position={[x, 0, z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[1, 1]} />
-      <meshStandardMaterial color={color} />
+      <meshStandardMaterial color={color as any} />
     </mesh>
   );
 }
@@ -225,7 +225,7 @@ function Box({ x, z, solved }: { x: number; z: number; solved: boolean }) {
   return (
     <mesh position={[x, 0.5, z]} castShadow>
       <boxGeometry args={[0.9, 0.9, 0.9]} />
-      <meshStandardMaterial color={solved ? "#10b981" : "#ef4444"} />
+      <meshStandardMaterial color={solved ? "#10b981" : "#ef4444" as any} />
     </mesh>
   );
 }
@@ -426,7 +426,7 @@ export default function Puzzle3D() {
       const halfW = gridWidth / 2 + margin;
       const halfH = gridHeight / 2 + margin;
       // camera.fov is vertical FOV in degrees
-      const fovRad = (camera.fov * Math.PI) / 180;
+      const fovRad = ((camera as any).fov * Math.PI) / 180;
       const tan = Math.tan(fovRad / 2);
       // required height so both width and height fit
       const requiredForHeight = halfH / tan;

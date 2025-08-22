@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import type { Group, Mesh } from "three";
+import type { Mesh } from "three";
 import { useMemo, useRef, useState } from "react";
 import styled from "styled-components";
 
@@ -46,7 +46,7 @@ function Ground() {
 
 function Player({ x }: { x: number }) {
   const ref = useRef<Mesh>(null!);
-  useFrame((_, dt) => {
+  useFrame(() => {
     // subtle bobbing
     ref.current.position.y = 0.5 + Math.sin(performance.now() / 200) * 0.05;
   });
@@ -88,7 +88,6 @@ export default function ThreeRunner() {
   const [paused, setPaused] = useState(false);
   const [score, setScore] = useState(0);
 
-  const groupRef = useRef<Group>(null!);
   useFrame((_, dt) => {
     if (paused) return;
     const speed = 6;

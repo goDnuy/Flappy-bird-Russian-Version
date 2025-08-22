@@ -139,7 +139,7 @@ export default function SnakeGame() {
         const newSnake = [nextHead, ...prevSnake];
         const ateFood = arePointsEqual(nextHead, food);
         if (ateFood) {
-          setFood((f) => randomFood(newSnake));
+          setFood(() => randomFood(newSnake));
           setScore((s) => s + 1);
           return newSnake; // grow by not removing tail
         }
